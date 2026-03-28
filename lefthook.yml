@@ -1,0 +1,56 @@
+pre-commit:
+  parallel: false
+  jobs:
+    - name: ruff-check
+      glob:
+        - "src/*.py"
+        - "src/**/*.py"
+        - "src/*.pyi"
+        - "src/**/*.pyi"
+        - "tests/*.py"
+        - "tests/**/*.py"
+        - "tests/*.pyi"
+        - "tests/**/*.pyi"
+      run: uv run ruff check --fix {staged_files}
+      stage_fixed: true
+
+    - name: ruff-format
+      glob:
+        - "src/*.py"
+        - "src/**/*.py"
+        - "src/*.pyi"
+        - "src/**/*.pyi"
+        - "tests/*.py"
+        - "tests/**/*.py"
+        - "tests/*.pyi"
+        - "tests/**/*.pyi"
+      run: uv run ruff format {staged_files}
+      stage_fixed: true
+
+    - name: pyright
+      glob:
+        - "pyproject.toml"
+        - "src/*.py"
+        - "src/**/*.py"
+        - "src/*.pyi"
+        - "src/**/*.pyi"
+        - "tests/*.py"
+        - "tests/**/*.py"
+        - "tests/*.pyi"
+        - "tests/**/*.pyi"
+      run: uv run pyright
+
+pre-push:
+  parallel: false
+  jobs:
+    - name: ruff-format-check
+      run: uv run ruff format --check .
+
+    - name: ruff-check
+      run: uv run ruff check .
+
+    - name: pyright
+      run: uv run pyright
+
+    - name: pytest
+      run: uv run pytest

@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/zsh \"$(git rev-parse --show-toplevel 2>/dev/null || pwd)/.codex/hooks/ruff-post-tool-use.sh\"",
+            "statusMessage": "Running Ruff autofix after Bash"
+          }
+        ]
+      }
+    ]
+  }
+}
